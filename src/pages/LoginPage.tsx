@@ -38,7 +38,7 @@ const LoginPage = () => {
         <div className="login-card">
           <div className="login-card-header">
             <div className="login-card-logo">
-              <div className="logo-square small">TIMOTHY</div>
+              <div className="logo-square small">T</div>
             </div>
             <h2>Sign In</h2>
             <p>Enter your login Details</p>

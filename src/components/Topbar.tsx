@@ -34,7 +34,7 @@ const Topbar = () => {
             />
           </div>
           <div className="topbar-user-info">
-            <span className="topbar-name">{user?.name ?? "Timothy "}</span>
+            <span className="topbar-name">{user?.name ?? " T "}</span>
           </div>
         </div>
       </div>

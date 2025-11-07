@@ -11,7 +11,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { DashboardData } from "../types/dashboard";
+import type { DashboardData } from "../types/dashboard";
 // import { getDashboardData } from "../api/dashboardApi"; // Currently workingon a backend for these project 
 
 const PIE_COLORS = ["#1d4ed8", "#6b7280", "#e02424"];
