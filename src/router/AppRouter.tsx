@@ -1,12 +1,13 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+﻿import { Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
+import type { ReactElement } from "react";
 import { useAuth } from "../context/AuthContext";
 
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const AdminLayout = lazy(() => import("../layouts/AdminLayout"));
 const AdminDashboardPage = lazy(() => import("../pages/AdminDashboardPage"));
 
-const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+const ProtectedRoute = ({ children }: { children: ReactElement }) => {
   const { isAuthenticated } = useAuth();
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;

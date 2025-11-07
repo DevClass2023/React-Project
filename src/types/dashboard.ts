@@ -6,6 +6,7 @@ export interface SummaryStat {
 export interface DepartmentShare {
   department: string;
   percentage: number;
+  [key: string]: unknown;
 }
 
 export interface ApprovalPoint {

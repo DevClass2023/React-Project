@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import "./AdminDashboardPage.css";
 import {
   PieChart,
@@ -82,14 +82,18 @@ const AdminDashboardPage = () => {
 
   return (
     <div className="dashboard" aria-busy={loading} aria-live="polite">
-      {loading && <div className="dashboard-loading">Loading…</div>}
+      {loading && (
+        <div className="dashboard-loading" role="status" aria-live="polite">
+          Loading...
+        </div>
+      )}
 
       <section className="dashboard-row stats-row">
         {stats.map((s) => (
           <div key={s.label} className="card stat-card">
             <div className="stat-icon">
               <i className={s.icon} aria-hidden="true" />
-              </div>
+            </div>
             <div className="stat-content">
               <div className="stat-value">{s.value}</div>
               <div className="stat-label">{s.label}</div>
@@ -105,7 +109,7 @@ const AdminDashboardPage = () => {
             <ResponsiveContainer width="100%" height={190}>
               <PieChart>
                 <Pie
-                  data={data.departments}
+                  data={data.departments as unknown as Record<string, unknown>[]}
                   dataKey="percentage"
                   nameKey="department"
                   innerRadius={50}
@@ -131,11 +135,11 @@ const AdminDashboardPage = () => {
               <span>
                 <span className="dot dot-fin" aria-hidden="true" /> FIN {data.departments[2].percentage}%
               </span>
-               <span>
-                <span className="dot dot-fin" aria-hidden="true" /> IA {data.departments[2].percentage}%
+              <span>
+                <span className="dot dot-fin" aria-hidden="true" /> IA {data.departments[4].percentage}%
               </span>
-               <span>
-                <span className="dot dot-fin" aria-hidden="true" /> IC {data.departments[2].percentage}%
+              <span>
+                <span className="dot dot-fin" aria-hidden="true" /> IC {data.departments[5].percentage}%
               </span>
             </div>
           </div>
